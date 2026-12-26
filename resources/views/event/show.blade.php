@@ -7,9 +7,9 @@
     <h1 class="judul-tengah">{{ $acara->nama }}</h1>
     <p class="teks-besar"><strong>{{ $acara->nama }}</strong> adalah {{ $acara->deskripsi }}</p>
     <div class="strip-gambar">
-        <img src="{{ asset($acara->gambar ?: 'img/kategori/jpop.jpg') }}" alt="{{ $acara->nama }}">
-        <img src="{{ asset('img/kategori/kpop.jpg') }}" alt="Suasana acara">
-        <img src="{{ asset($acara->gambar ?: 'img/kategori/rock.jpg') }}" alt="{{ $acara->nama }}">
+        @foreach ($galeri as $foto)
+            <img src="{{ asset($foto) }}" alt="{{ $acara->nama }}">
+        @endforeach
     </div>
     <p class="acara-meta tengah">{{ $acara->tempat }} &middot; {{ $acara->tanggal }} &middot; {{ $acara->genre }}</p>
     <div class="baris-bawah">
