@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('acara', function (Blueprint $table) {
+            $table->id();
+            $table->string('nama');
+            $table->string('gambar')->nullable();
+            $table->string('tanggal');
+            $table->string('genre');
+            $table->string('link');
+            $table->string('tempat');
+            $table->string('deskripsi');
+            $table->string('status')->default('pending');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('acara');
+    }
+};
